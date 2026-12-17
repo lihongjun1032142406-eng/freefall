@@ -238,7 +238,7 @@ internal fun FreefallApp(
                                 LeadGlyph(LeadGlyphKind.SQUARE, Color.White)
                                 Spacer(Modifier.width(8.dp))
                                 Text(
-                                    text = if (canInterrupt && !session.virtualDisplay) "End" else "End Freefall",
+                                    text = if (canInterrupt && !session.virtualDisplay) "结束" else "结束 Freefall",
                                     style = MaterialTheme.typography.labelLarge,
                                     maxLines = 1,
                                     overflow = TextOverflow.Ellipsis,
@@ -252,7 +252,7 @@ internal fun FreefallApp(
                                     border = BorderStroke(1.dp, MaterialTheme.colorScheme.primary),
                                 ) {
                                     Text(
-                                        text = "Interrupt",
+                                        text = "打断",
                                         style = MaterialTheme.typography.labelLarge,
                                         maxLines = 1,
                                         overflow = TextOverflow.Ellipsis,
@@ -267,7 +267,7 @@ internal fun FreefallApp(
                                 ) {
                                     Icon(Icons.Filled.PlayArrow, contentDescription = null, modifier = Modifier.size(18.dp))
                                     Spacer(Modifier.width(6.dp))
-                                    Text("Resume", style = MaterialTheme.typography.labelLarge)
+                                    Text("继续", style = MaterialTheme.typography.labelLarge)
                                 }
                             }
                         }
@@ -286,7 +286,7 @@ internal fun FreefallApp(
                                         LeadGlyph(LeadGlyphKind.FILLED, MaterialTheme.colorScheme.onPrimary)
                                         Spacer(Modifier.width(8.dp))
                                         Text(
-                                            text = if (virtualDisplaySupported) "Share screen" else "Start listening",
+                                            text = if (virtualDisplaySupported) "共享屏幕" else "开始聆听",
                                             style = MaterialTheme.typography.labelLarge,
                                             maxLines = 1,
                                             overflow = TextOverflow.Ellipsis,
@@ -307,7 +307,7 @@ internal fun FreefallApp(
                                         )
                                         Spacer(Modifier.width(6.dp))
                                         Text(
-                                            text = if (screenControl.shizukuReady) "Voice assistant" else "Set up Shizuku",
+                                            text = if (screenControl.shizukuReady) "语音助手" else "配置 Shizuku",
                                             style = MaterialTheme.typography.labelLarge,
                                             maxLines = 1,
                                             overflow = TextOverflow.Ellipsis,
@@ -322,7 +322,7 @@ internal fun FreefallApp(
                         ComposerBar(
                             draft = draft,
                             onDraftChange = { draft = it },
-                            placeholder = if (session.active) "Ask a follow-up…" else "Type a request…",
+                            placeholder = if (session.active) "继续提问…" else "输入指令…",
                             onSend = {
                                 val text = draft.trim()
                                 if (text.isNotEmpty()) {
@@ -421,11 +421,11 @@ private fun FreefallTopBar(
                         Text(
                             text =
                                 when {
-                                    session.phase == SessionPhase.CONNECTING -> "Connecting"
-                                    session.speaking -> "Speaking"
-                                    session.assistantMode -> "Assistant"
-                                    session.virtualDisplay -> "Virtual"
-                                    else -> "Paused"
+                                    session.phase == SessionPhase.CONNECTING -> "正在连接"
+                                    session.speaking -> "正在讲话"
+                                    session.assistantMode -> "助手"
+                                    session.virtualDisplay -> "虚拟屏"
+                                    else -> "已暂停"
                                 },
                             style = MaterialTheme.typography.labelMedium,
                             color =
@@ -444,7 +444,7 @@ private fun FreefallTopBar(
             ) {
                 Icon(
                     Icons.Filled.Settings,
-                    contentDescription = "Settings",
+                    contentDescription = "设置",
                     tint = MaterialTheme.colorScheme.onSurfaceVariant,
                 )
             }
@@ -482,13 +482,13 @@ private fun ReadyAndSetupContent(
     ) {
         StatusChip(
             label =
-                account?.plan?.let { "ChatGPT ${it.replaceFirstChar(Char::uppercase)}" } ?: if (account != null) "ChatGPT" else "Sign in",
+                account?.plan?.let { "ChatGPT ${it.replaceFirstChar(Char::uppercase)}" } ?: if (account != null) "ChatGPT" else "登录",
             active = account != null,
             accent = if (account != null) colors.primary else extra.amber,
             onClick = { if (account == null) onStartSignIn() else onOpenSettings() },
         )
         StatusChip(
-            label = screenControl.activeRoute?.label ?: "Screen control",
+            label = screenControl.activeRoute?.label ?: "屏幕控制",
             active = screenControl.ready,
             accent = if (screenControl.ready) colors.primary else extra.amber,
             onClick = {
@@ -496,7 +496,7 @@ private fun ReadyAndSetupContent(
             },
         )
         StatusChip(
-            label = if (canDrawOverlay) "Overlay on" else "Overlay off",
+            label = if (canDrawOverlay) "悬浮窗已开启" else "悬浮窗已关闭",
             active = canDrawOverlay,
             accent = if (canDrawOverlay) colors.primary else colors.onSurfaceVariant,
             onClick = {
@@ -505,7 +505,7 @@ private fun ReadyAndSetupContent(
         )
         if (virtualDisplaySupported && settings.virtualDisplay) {
             StatusChip(
-                label = "Virtual display",
+                label = "虚拟屏幕",
                 active = true,
                 accent = colors.primary,
                 onClick = onOpenSettings,
@@ -527,10 +527,10 @@ private fun ReadyAndSetupContent(
                 (shizukuRoute?.detail == ShizukuControlHost.SERVER_STOPPED || shizukuRoute?.detail == ShizukuControlHost.PERMISSION_DENIED)
         BorderedCard {
             Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
-                Text("Enable screen control", style = MaterialTheme.typography.titleMedium)
+                Text("启用屏幕控制", style = MaterialTheme.typography.titleMedium)
                 Text(
                     shizukuRoute?.detail
-                        ?: "Freefall uses Shizuku (recommended) or local Portal to stream your screen and perform taps.",
+                        ?: "Freefall 使用 Shizuku（推荐）或本地 Portal 共享屏幕并执行点击。",
                     style = MaterialTheme.typography.bodyMedium,
                     color = colors.onSurfaceVariant,
                 )
@@ -540,7 +540,7 @@ private fun ReadyAndSetupContent(
                 ) {
                     if (shizukuSupported) {
                         Button(onClick = onRequestShizuku, shape = CircleShape, modifier = Modifier.heightIn(min = 40.dp)) {
-                            Text("Allow Shizuku")
+                            Text("授权 Shizuku")
                         }
                     }
                     if (showOpenShizuku) {
@@ -550,7 +550,7 @@ private fun ReadyAndSetupContent(
                             border = BorderStroke(1.dp, colors.outlineVariant),
                             modifier = Modifier.heightIn(min = 40.dp),
                         ) {
-                            Text("Open Shizuku")
+                            Text("打开 Shizuku")
                         }
                     }
                     OutlinedButton(
@@ -559,7 +559,7 @@ private fun ReadyAndSetupContent(
                         border = BorderStroke(1.dp, colors.outlineVariant),
                         modifier = Modifier.heightIn(min = 40.dp),
                     ) {
-                        Text("Configure Portal")
+                        Text("配置 Portal")
                     }
                 }
             }
@@ -580,9 +580,9 @@ private fun ReadyAndSetupContent(
             ) {
                 Icon(DictateIcon, contentDescription = null, tint = colors.primary, modifier = Modifier.size(22.dp))
                 Column(Modifier.weight(1f)) {
-                    Text("Live microphone", style = MaterialTheme.typography.titleMedium)
+                    Text("实时麦克风", style = MaterialTheme.typography.titleMedium)
                     Text(
-                        if (settings.liveMic) "Speak requests over any app" else "Type or dictate requests",
+                        if (settings.liveMic) "在任意应用中使用语音指令" else "输入或口述指令",
                         style = MaterialTheme.typography.bodyMedium,
                         color = colors.onSurfaceVariant,
                     )
@@ -597,19 +597,19 @@ private fun ReadyAndSetupContent(
             ) {
                 FreefallMark(size = 22.dp)
                 Column(Modifier.weight(1f)) {
-                    Text("Skydive overlay", style = MaterialTheme.typography.titleMedium)
+                    Text("Skydive 悬浮窗", style = MaterialTheme.typography.titleMedium)
                     Text(
                         if (canDrawOverlay) {
-                            if (settings.floatingPill) "Drawings, tap ripples, and HUD pill" else "Drawings and tap ripples"
+                            if (settings.floatingPill) "绘图、点击波纹与悬浮控制条" else "绘图和点击波纹"
                         } else {
-                            "Replies in Freefall and notification"
+                            "在 Freefall 和通知中显示回复"
                         },
                         style = MaterialTheme.typography.bodyMedium,
                         color = colors.onSurfaceVariant,
                     )
                 }
                 if (!canDrawOverlay && Build.VERSION.SDK_INT >= 26) {
-                    TextButton(onClick = { context.openOverlayPermissionSettings() }) { Text("Allow") }
+                    TextButton(onClick = { context.openOverlayPermissionSettings() }) { Text("授权") }
                 } else {
                     Text(
                         settings.effort,
@@ -632,7 +632,7 @@ private fun ReadyAndSetupContent(
             horizontalArrangement = Arrangement.spacedBy(8.dp),
             verticalArrangement = Arrangement.spacedBy(8.dp),
         ) {
-            listOf("Explain this screen", "Open Clock", "Point out Wi-Fi settings").forEach { sample ->
+            listOf("解释当前屏幕", "打开时钟", "指出 Wi-Fi 设置").forEach { sample ->
                 Surface(
                     onClick = { onPickSuggestion(sample) },
                     shape = CircleShape,
@@ -651,7 +651,7 @@ private fun ReadyAndSetupContent(
     }
 
     if (!lastReply.isNullOrBlank()) {
-        ReplyCard(reply = lastReply, label = "LAST REPLY")
+        ReplyCard(reply = lastReply, label = "上次回复")
     }
     if (!lastSummary.isNullOrBlank()) {
         Text(
@@ -677,11 +677,11 @@ private fun SignInCard(
             modifier = Modifier.fillMaxWidth(),
             verticalArrangement = Arrangement.spacedBy(12.dp),
         ) {
-            Text("Sign in with ChatGPT", style = MaterialTheme.typography.titleMedium)
+            Text("使用 ChatGPT 登录", style = MaterialTheme.typography.titleMedium)
             when (signInState) {
                 SignInState.Idle -> {
                     Text(
-                        "Freefall connects directly to OpenAI Skydive using your ChatGPT subscription.",
+                        "Freefall 使用你的 ChatGPT 订阅直接连接 OpenAI Skydive。",
                         style = MaterialTheme.typography.bodyMedium,
                         color = colors.onSurfaceVariant,
                     )
@@ -690,7 +690,7 @@ private fun SignInCard(
                         shape = CircleShape,
                         modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp),
                     ) {
-                        Text("Sign in with device code", style = MaterialTheme.typography.labelLarge)
+                        Text("使用设备代码登录", style = MaterialTheme.typography.labelLarge)
                     }
                 }
 
@@ -700,13 +700,13 @@ private fun SignInCard(
                         horizontalArrangement = Arrangement.spacedBy(12.dp),
                     ) {
                         CircularProgressIndicator(modifier = Modifier.size(20.dp), strokeWidth = 2.dp)
-                        Text("Requesting sign-in code…", style = MaterialTheme.typography.bodyMedium)
+                        Text("正在获取登录代码…", style = MaterialTheme.typography.bodyMedium)
                     }
                 }
 
                 is SignInState.Waiting -> {
                     Text(
-                        "Enter this one-time code in your browser to approve Freefall:",
+                        "在浏览器中输入此一次性代码以授权 Freefall：",
                         style = MaterialTheme.typography.bodyMedium,
                         color = colors.onSurfaceVariant,
                     )
@@ -731,16 +731,16 @@ private fun SignInCard(
                         horizontalArrangement = Arrangement.spacedBy(8.dp),
                     ) {
                         OutlinedButton(
-                            onClick = { copyText(context, signInState.userCode, "Sign-in code") },
+                            onClick = { copyText(context, signInState.userCode, "登录代码") },
                             shape = CircleShape,
                             border = BorderStroke(1.dp, colors.outlineVariant),
                             modifier = Modifier.weight(1f).heightIn(min = 44.dp),
                         ) {
-                            Text("Copy code")
+                            Text("复制代码")
                         }
                         Button(
                             onClick = {
-                                copyText(context, signInState.userCode, "Sign-in code")
+                                copyText(context, signInState.userCode, "登录代码")
                                 runCatching {
                                     context.startActivity(Intent(Intent.ACTION_VIEW, signInState.verificationUrl.toUri()))
                                 }
@@ -748,7 +748,7 @@ private fun SignInCard(
                             shape = CircleShape,
                             modifier = Modifier.weight(1f).heightIn(min = 44.dp),
                         ) {
-                            Text("Open browser")
+                            Text("打开浏览器")
                         }
                     }
                     Row(
@@ -761,9 +761,9 @@ private fun SignInCard(
                             horizontalArrangement = Arrangement.spacedBy(8.dp),
                         ) {
                             CircularProgressIndicator(modifier = Modifier.size(14.dp), strokeWidth = 2.dp)
-                            Text("Waiting for approval…", style = MaterialTheme.typography.bodyMedium, color = colors.onSurfaceVariant)
+                            Text("等待授权…", style = MaterialTheme.typography.bodyMedium, color = colors.onSurfaceVariant)
                         }
-                        TextButton(onClick = onCancelSignIn) { Text("Cancel") }
+                        TextButton(onClick = onCancelSignIn) { Text("取消") }
                     }
                 }
 
@@ -774,7 +774,7 @@ private fun SignInCard(
                         shape = CircleShape,
                         modifier = Modifier.fillMaxWidth().heightIn(min = 44.dp),
                     ) {
-                        Text("Try again")
+                        Text("重试")
                     }
                 }
             }
@@ -799,12 +799,12 @@ private fun ActiveSessionContent(
             Text(
                 text =
                     when {
-                        session.phase == SessionPhase.CONNECTING -> "Connecting…"
-                        session.micIssue != null -> "Microphone unavailable"
-                        session.speaking -> if (session.assistantMode) "Voice assistant speaking" else "Speaking…"
-                        session.assistantMode -> "Voice assistant active"
-                        session.virtualDisplay -> "Virtual display active"
-                        else -> "Sharing paused"
+                        session.phase == SessionPhase.CONNECTING -> "正在连接…"
+                        session.micIssue != null -> "麦克风不可用"
+                        session.speaking -> if (session.assistantMode) "语音助手正在讲话" else "正在讲话…"
+                        session.assistantMode -> "语音助手运行中"
+                        session.virtualDisplay -> "虚拟屏幕运行中"
+                        else -> "共享已暂停"
                     },
                 style = MaterialTheme.typography.headlineSmall,
             )
@@ -812,7 +812,7 @@ private fun ActiveSessionContent(
                 text =
                     when {
                         session.phase == SessionPhase.CONNECTING -> {
-                            session.statusLine.ifBlank { "Connecting to OpenAI Skydive…" }
+                            session.statusLine.ifBlank { "正在连接 OpenAI Skydive…" }
                         }
 
                         session.micIssue != null -> {
@@ -821,18 +821,18 @@ private fun ActiveSessionContent(
 
                         session.assistantMode -> {
                             session.statusLine.ifBlank {
-                                "Operating your apps on a virtual display with spoken replies. You can watch below or switch apps."
+                                "正在虚拟屏幕中操作应用并语音回复。你可以在下方查看或切换应用。"
                             }
                         }
 
                         session.virtualDisplay -> {
                             session.statusLine.ifBlank {
-                                "Skydive is operating an offscreen virtual display with your apps. You can stay here or switch apps."
+                                "Skydive 正在独立虚拟屏幕中操作应用，你可以停留在此处或切换应用。"
                             }
                         }
 
                         else -> {
-                            "Skydive can't see your screen or hear you while Freefall is open. Tap Resume or send a follow-up to return to your app."
+                            "打开 Freefall 时，Skydive 无法查看屏幕或听到声音。点击继续或发送后续指令以返回应用。"
                         }
                     },
                 style = MaterialTheme.typography.bodyMedium,
@@ -853,7 +853,7 @@ private fun ActiveSessionContent(
     }
 
     session.latestReply?.takeIf { it.isNotBlank() }?.let { reply ->
-        ReplyCard(reply = reply, label = "LATEST REPLY")
+        ReplyCard(reply = reply, label = "最新回复")
     }
 
     if (session.steps.isNotEmpty()) {
@@ -866,7 +866,7 @@ private fun ActiveSessionContent(
                     horizontalArrangement = Arrangement.SpaceBetween,
                 ) {
                     Text(
-                        text = "PHONE ACTIONS (${session.steps.size})",
+                        text = "手机操作（${session.steps.size}）",
                         style = MaterialTheme.typography.labelSmall,
                         color = colors.onSurfaceVariant,
                     )
@@ -909,11 +909,11 @@ private fun ReplyCard(
                 Text(label, style = MaterialTheme.typography.labelSmall, color = colors.primary)
                 TextButton(
                     onClick = {
-                        copyText(context, reply, "Freefall reply")
+                        copyText(context, reply, "Freefall 回复")
                         copied = true
                     },
                 ) {
-                    Text(if (copied) "Copied" else "Copy")
+                    Text(if (copied) "已复制" else "复制")
                 }
             }
             SelectionContainer {
@@ -947,7 +947,7 @@ private fun ErrorBanner(
                 modifier = Modifier.weight(1f),
             )
             TextButton(onClick = onDismiss) {
-                Text("Dismiss", color = colors.onErrorContainer)
+                Text("关闭", color = colors.onErrorContainer)
             }
         }
     }
@@ -1027,7 +1027,7 @@ private fun ComposerBar(
             Box(contentAlignment = Alignment.Center) {
                 Icon(
                     imageVector = if (hasText) SendIcon else DictateIcon,
-                    contentDescription = if (hasText) "Send" else "Dictate",
+                    contentDescription = if (hasText) "发送" else "语音输入",
                     tint = if (hasText) colors.onPrimary else colors.onSurface,
                     modifier = Modifier.size(20.dp),
                 )
@@ -1060,13 +1060,13 @@ private fun VirtualDisplayPreviewCard(
                 horizontalArrangement = Arrangement.SpaceBetween,
             ) {
                 Text(
-                    text = "VIRTUAL DISPLAY",
+                    text = "虚拟屏幕",
                     style = MaterialTheme.typography.labelSmall,
                     color = colors.primary,
                 )
                 if (preview != null) {
                     TextButton(onClick = { expanded = true }) {
-                        Text("Expand")
+                        Text("展开")
                     }
                 }
             }
@@ -1087,21 +1087,21 @@ private fun VirtualDisplayPreviewCard(
                         modifier = Modifier.weight(1f).heightIn(min = 40.dp),
                         border = BorderStroke(1.dp, colors.outlineVariant),
                     ) {
-                        Text("Back", style = MaterialTheme.typography.labelLarge)
+                        Text("返回", style = MaterialTheme.typography.labelLarge)
                     }
                     OutlinedButton(
                         onClick = onHome,
                         modifier = Modifier.weight(1f).heightIn(min = 40.dp),
                         border = BorderStroke(1.dp, colors.outlineVariant),
                     ) {
-                        Text("Home", style = MaterialTheme.typography.labelLarge)
+                        Text("主页", style = MaterialTheme.typography.labelLarge)
                     }
                     OutlinedButton(
                         onClick = onNotifications,
                         modifier = Modifier.weight(1f).heightIn(min = 40.dp),
                         border = BorderStroke(1.dp, colors.outlineVariant),
                     ) {
-                        Text("Notifs", style = MaterialTheme.typography.labelLarge)
+                        Text("通知", style = MaterialTheme.typography.labelLarge)
                     }
                 }
             } else {
@@ -1112,7 +1112,7 @@ private fun VirtualDisplayPreviewCard(
                 ) {
                     CircularProgressIndicator(modifier = Modifier.size(18.dp), strokeWidth = 2.dp)
                     Text(
-                        text = "Waiting for virtual display frame…",
+                        text = "正在等待虚拟屏幕画面…",
                         style = MaterialTheme.typography.bodyMedium,
                         color = colors.onSurfaceVariant,
                     )
@@ -1160,27 +1160,27 @@ private fun VirtualDisplayPreviewCard(
                             modifier = Modifier.weight(1f).heightIn(min = 44.dp),
                             border = BorderStroke(1.dp, colors.outlineVariant),
                         ) {
-                            Text("Back")
+                            Text("返回")
                         }
                         OutlinedButton(
                             onClick = onHome,
                             modifier = Modifier.weight(1f).heightIn(min = 44.dp),
                             border = BorderStroke(1.dp, colors.outlineVariant),
                         ) {
-                            Text("Home")
+                            Text("主页")
                         }
                         OutlinedButton(
                             onClick = onNotifications,
                             modifier = Modifier.weight(1f).heightIn(min = 44.dp),
                             border = BorderStroke(1.dp, colors.outlineVariant),
                         ) {
-                            Text("Notifs")
+                            Text("通知")
                         }
                         Button(
                             onClick = { expanded = false },
                             modifier = Modifier.weight(1f).heightIn(min = 44.dp),
                         ) {
-                            Text("Close")
+                            Text("关闭")
                         }
                     }
                 }
@@ -1201,7 +1201,7 @@ private fun VirtualDisplayViewport(
     val shape = RoundedCornerShape(10.dp)
     Image(
         bitmap = imageBitmap,
-        contentDescription = "Live virtual display preview",
+        contentDescription = "实时虚拟屏幕预览",
         contentScale = ContentScale.FillBounds,
         modifier =
             modifier
@@ -1247,5 +1247,5 @@ private fun copyText(
 ) {
     val clipboard = context.getSystemService(ClipboardManager::class.java) ?: return
     clipboard.setPrimaryClip(ClipData.newPlainText(label, value))
-    Toast.makeText(context, "Copied $label", Toast.LENGTH_SHORT).show()
+    Toast.makeText(context, "已复制 $label", Toast.LENGTH_SHORT).show()
 }
