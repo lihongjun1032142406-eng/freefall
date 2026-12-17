@@ -114,14 +114,14 @@ private fun VirtualNotificationsScreen(
                 horizontalArrangement = Arrangement.SpaceBetween,
             ) {
                 Text(
-                    text = "Notifications (${items.size})",
+                    text = "通知（${items.size}）",
                     style = MaterialTheme.typography.titleLarge,
                 )
                 Row(horizontalArrangement = Arrangement.spacedBy(4.dp)) {
                     if (permitted && items.any { it.clearable }) {
-                        TextButton(onClick = onClearAll) { Text("Clear all") }
+                        TextButton(onClick = onClearAll) { Text("全部清除") }
                     }
-                    TextButton(onClick = onClose) { Text("Close") }
+                    TextButton(onClick = onClose) { Text("关闭") }
                 }
             }
         },
@@ -137,15 +137,15 @@ private fun VirtualNotificationsScreen(
                 verticalArrangement = Arrangement.spacedBy(12.dp, Alignment.CenterVertically),
                 horizontalAlignment = Alignment.CenterHorizontally,
             ) {
-                Text("Notification access not enabled", style = MaterialTheme.typography.titleMedium)
+                Text("未启用通知访问权限", style = MaterialTheme.typography.titleMedium)
                 Text(
                     text =
-                        "Open Freefall → Settings → Voice assistant → Notification access " +
-                            "to let the virtual display read notifications.",
+                        "打开 Freefall → 设置 → 语音助手 → 通知访问权限，" +
+                            "允许虚拟屏幕读取通知。",
                     style = MaterialTheme.typography.bodyMedium,
                     color = colors.onSurfaceVariant,
                 )
-                Button(onClick = onClose) { Text("Close") }
+                Button(onClick = onClose) { Text("关闭") }
             }
         } else if (items.isEmpty()) {
             Column(
@@ -158,8 +158,8 @@ private fun VirtualNotificationsScreen(
                 verticalArrangement = Arrangement.spacedBy(12.dp, Alignment.CenterVertically),
                 horizontalAlignment = Alignment.CenterHorizontally,
             ) {
-                Text("No active notifications", style = MaterialTheme.typography.titleMedium)
-                Button(onClick = onClose) { Text("Close") }
+                Text("暂无通知", style = MaterialTheme.typography.titleMedium)
+                Button(onClick = onClose) { Text("关闭") }
             }
         } else {
             LazyColumn(
@@ -217,7 +217,7 @@ private fun VirtualNotificationsScreen(
                                     modifier = Modifier.heightIn(min = 36.dp),
                                     border = BorderStroke(1.dp, colors.outlineVariant),
                                 ) {
-                                    Text("Open", style = MaterialTheme.typography.labelMedium)
+                                    Text("打开", style = MaterialTheme.typography.labelMedium)
                                 }
                                 item.actions.forEach { action ->
                                     OutlinedButton(
@@ -233,7 +233,7 @@ private fun VirtualNotificationsScreen(
                                         onClick = { onDismiss(item) },
                                         modifier = Modifier.heightIn(min = 36.dp),
                                     ) {
-                                        Text("Dismiss", style = MaterialTheme.typography.labelMedium)
+                                        Text("清除", style = MaterialTheme.typography.labelMedium)
                                     }
                                 }
                             }
