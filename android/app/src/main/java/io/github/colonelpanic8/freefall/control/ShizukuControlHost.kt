@@ -512,14 +512,14 @@ class ShizukuControlHost internal constructor(
     }
 
     companion object {
-        const val NOT_INSTALLED = "Shizuku is not installed. Install and start Shizuku to let Freefall control the screen."
-        const val SERVER_STOPPED = "Shizuku is not running. Start it in Shizuku, then return to Freefall."
-        const val UPDATE_SHIZUKU = "Update Shizuku to version 11 or newer to let Freefall control the screen."
-        const val PERMISSION_DENIED = "Shizuku access was denied. Allow Freefall in Shizuku before trying again."
-        const val SURFACE_REQUIRED = "Open Freefall once to allow Shizuku access."
-        const val HELPER_TIMEOUT = "Shizuku did not start Freefall's helper in time. Restart Shizuku and try again."
-        const val ALLOWED = "Shizuku is running and Freefall is allowed."
-        const val NOT_ALLOWED = "Shizuku is running, but Freefall has not been allowed yet."
+        const val NOT_INSTALLED = "未安装 Shizuku。请安装并启动 Shizuku，以允许 Freefall 控制屏幕。"
+        const val SERVER_STOPPED = "Shizuku 未运行。请启动 Shizuku 后返回 Freefall。"
+        const val UPDATE_SHIZUKU = "请将 Shizuku 更新到 11 或更高版本，以允许 Freefall 控制屏幕。"
+        const val PERMISSION_DENIED = "Shizuku 授权被拒绝。请在 Shizuku 中授权 Freefall 后重试。"
+        const val SURFACE_REQUIRED = "请先打开 Freefall 以授权 Shizuku。"
+        const val HELPER_TIMEOUT = "Shizuku 未能及时启动 Freefall 助手。请重启 Shizuku 后重试。"
+        const val ALLOWED = "Shizuku 正在运行，Freefall 已授权。"
+        const val NOT_ALLOWED = "Shizuku 正在运行，但 Freefall 尚未授权。"
 
         internal const val PERMISSION_REQUEST_CODE = 62119
         private const val HELPER_EXIT_MILLIS = 300L
